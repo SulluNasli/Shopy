@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+{% load static %}
+<title>
+  {% block title %}
+  {% endblock %}
+</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- CSS -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css"/>
+<!-- Default theme -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css"/>
+<link rel="stylesheet" href="{% static 'css/checkout.css '%}">
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js"></script>
+<link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+<meta name="referrer" content="no-referer-when-downgrade">
+<style>
+   *{
+     font-family: 'Roboto', sans-serif;
+   }
+  a{
+    text-decoration:none;
+    color:black
+  }
+.product-viewtag{
+
+    text-align:center;
+    position:absolute;
+    font-size:11px;
+    color:#FF69B4;
+    display: inline-block;
+    background-color:#714423; /* pink */
+    color: white;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: 500;
+    position: absolute;
+     top: 5px;
+    left: 10px;
+    z-index: 10;
+
+
+  }
+
+    .product-img {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+</style>
+<body>
+
+{% include 'store/ING/navbar.html' %}
+{% block content %}
+{% endblock %}
+<a href="//wa.me/+918547543955?text='I%20am%20intrested%20in%20in%20your%20book%20for%20sale" target="_blank" class="watsappchat">
+    <img src="{% static 'images/WhatsApp.jpg' %}" alt="Whatapp" width="80px">
+</a>
+<!-- jQuery must come first -->
+<script src="{% static 'js/jquery-3.7.1.min.js' %}"></script>
+
+<!-- Then your custom JS -->
+<script src="{% static 'js/custom.js' %}"></script>
+<script src="{% static '/js/checkout.js' %}"></script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/688fcf8f71bfc61926226571/1j1os5ik5';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<!-- JavaScript -->
+<script src="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
+<script>
+    alertify.set('notifier','position', 'top-right');
+
+    {% for msg in messages %}
+        alertify.success("{{ msg }}");
+    {% endfor %}
+</script>
+{% block script %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+{% endblock %}
+
+</body>
